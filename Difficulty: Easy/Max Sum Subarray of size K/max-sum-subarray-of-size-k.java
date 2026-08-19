@@ -1,17 +1,13 @@
 class Solution {
     public int maxSubarraySum(int[] arr, int k) {
         // Code here
-        int i = 0;
-        int sum = 0;
-        int maxSum = 0;
-        for(int j = 0; j < arr.length; j++){
-            sum += arr[j];
-            if(j - i + 1 == k){
-                maxSum = Math.max(maxSum, sum);
-                sum -= arr[i];
-                i++;
-            }
+        int currSum = 0;
+        for(int i = 0; i < k; i++) currSum += arr[i];
+        int maxSum = currSum;
+        for(int i = k; i < arr.length; i++){
+            currSum += arr[i] - arr[i - k];
+            maxSum = Math.max(maxSum, currSum);
         }
-        return maxSum;
+         return maxSum;
     }
 }
